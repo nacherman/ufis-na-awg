@@ -1,0 +1,26 @@
+[Unit]
+Description=UFIS-NA AWG AMP Daemon (Phase 22 Core 1 firmware loader + IPC echo test)
+After=local-fs.target
+Before=ufis-bitstream-manager.service
+# Emergency bail-out: drop a file named "ufis-disable" on the FAT partition to
+# keep this service from starting (for recovery when the bitstream is suspect).
+# Added 2026-04-24 after the v8 bitstream PCAP hang incident.
+ConditionPathExists=!/run/media/BOOT-mmcblk0p1/ufis-disable
+
+[Service]
+# 2026-04-27: --load-only mode loads Core 1 firmware, runs IPC echo sanity check,
+# then EXITS (skipping the persistent TCP server). This frees port 33285 for
+# awg-server.service which has its own (newer, binary) TCP protocol on the same
+# port. Core 1 stays running independently — it is bare-metal and survives the
+# daemon exit. Type=oneshot + RemainAfterExit=yes so systemd marks the service
+# "active (exited)" once load completes, satisfying After= dependencies in
+# awg-server.service.
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/awg-amp-daemon --load-only
+StandardOutput=journal
+StandardError=journal
+User=root
+
+[Install]
+WantedBy=multi-user.target

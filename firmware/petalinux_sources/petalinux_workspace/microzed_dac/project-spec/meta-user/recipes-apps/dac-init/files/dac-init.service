@@ -1,0 +1,10 @@
+[Unit]
+Description=DAC initialization service
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/dac-init /etc/dac/dac.conf
+
+[Install]
+WantedBy=multi-user.target

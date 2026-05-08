@@ -1,0 +1,71 @@
+/include/ "system-conf.dtsi"
+/ {
+    /* -------------------------------------------------------
+     * Memory reservation for AMP (Asymmetric Multi-Processing)
+     * Core 1 bare-metal firmware + waveform double-buffers
+     *
+     * DDR map (1 GB total):
+     *   0x00000000 - 0x0FFFFFFF  Linux (Core 0) — 256 MB
+     *   0x10000000 - 0x10FFFFFF  Core 1 code/data/stack — 16 MB
+     *   0x11000000 - 0x11FFFFFF  Waveform buffer A — 16 MB
+     *   0x12000000 - 0x12FFFFFF  Waveform buffer B — 16 MB
+     *   0x13000000 - 0x1300FFFF  IPC shared communication — 64 KB
+     *   0x13010000 - 0x3FFFFFFF  Linux (remaining) — ~719 MB
+     * ------------------------------------------------------- */
+    reserved-memory {
+        #address-cells = <1>;
+        #size-cells = <1>;
+        ranges;
+
+        /* Core 1 code + data: 16 MB at 256 MB */
+        core1_reserved: core1@10000000 {
+            reg = <0x10000000 0x01000000>;
+            no-map;
+        };
+
+        /* Waveform double-buffer A: 16 MB */
+        waveform_buf_a: waveform_a@11000000 {
+            reg = <0x11000000 0x01000000>;
+            no-map;
+        };
+
+        /* Waveform double-buffer B: 16 MB */
+        waveform_buf_b: waveform_b@12000000 {
+            reg = <0x12000000 0x01000000>;
+            no-map;
+        };
+
+        /* IPC shared communication area: 64 KB
+         * Layout: [0x000] status word (Core1->Core0)
+         *         [0x004] command word (Core0->Core1)
+         *         [0x008] payload (Core0->Core1, up to 256 bytes)
+         *         [0x108] response (Core1->Core0, up to 256 bytes)
+         *         [0x208] echo buffer (for Phase 22 echo test)
+         */
+        ipc_shared: ipc@13000000 {
+            compatible = "shared-dma-pool";
+            reg = <0x13000000 0x00010000>;
+            no-map;
+        };
+    };
+
+    /* UIO device -- exposes SGI interrupt from Core 1 to userspace.
+     * The awg-amp-daemon uses this to receive notifications from Core 1
+     * without busy-polling.
+     * Core 1 sends SGI #0 to Core 0 via SCU ICDSGIR register write.
+     * SGI 0 maps to GIC SPI domain as PPI: interrupt-parent intc, type 1 (PPI),
+     * irq 0, flags 0xF04 (active-high level).
+     */
+    ufis_amp_ipc: amp-ipc@f8f01000 {
+        compatible = "generic-uio";
+        reg = <0xF8F01000 0x1000>;   /* GIC CPU interface registers */
+        interrupt-parent = <&intc>;
+        interrupts = <1 13 0x4>;     /* SGI-triggered PPI 13, active high level */
+        label = "ufis_amp_ipc";
+    };
+};
+
+/* Disable PS system watchdog -- lab system, no userspace wdt daemon */
+&watchdog0 {
+    status = "disabled";
+};

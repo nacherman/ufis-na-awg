@@ -1,0 +1,276 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Mar 17 12:04:49 2026
+# Process ID         : 80306
+# Current directory  : /home/user/awg_project/fpga/projects/phase02_ooc/phase02_ooc.runs/synth_1
+# Command line       : vivado -log dac_lvds_output.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source dac_lvds_output.tcl
+# Log file           : /home/user/awg_project/fpga/projects/phase02_ooc/phase02_ooc.runs/synth_1/dac_lvds_output.vds
+# Journal file       : /home/user/awg_project/fpga/projects/phase02_ooc/phase02_ooc.runs/synth_1/vivado.jou
+# Running On         : build-host
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz
+# CPU Frequency      : 2299.834 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 33454 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35601 MB
+# Available Virtual  : 18492 MB
+#-----------------------------------------------------------
+source dac_lvds_output.tcl -notrace
+create_project: Time (s): cpu = 00:00:26 ; elapsed = 00:00:08 . Memory (MB): peak = 1623.391 ; gain = 64.055 ; free physical = 1437 ; free virtual = 16896
+Command: synth_design -top dac_lvds_output -part xc7z010clg400-1 -flatten_hierarchy none -keep_equivalent_registers
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Device 21-403] Loading part xc7z010clg400-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 80406
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2225.180 ; gain = 483.188 ; free physical = 635 ; free virtual = 16043
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'dac_lvds_output' [/home/user/awg_project/fpga/projects/reference_hdl/rtl/dac_lvds_output.v:30]
+INFO: [Synth 8-6157] synthesizing module 'ODDR' [/home/user/2025.2/Vivado/scripts/rt/data/unisim_comp.v:117225]
+	Parameter DDR_CLK_EDGE bound to: SAME_EDGE - type: string 
+	Parameter INIT bound to: 1'b0 
+	Parameter SRTYPE bound to: SYNC - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'ODDR' (0#1) [/home/user/2025.2/Vivado/scripts/rt/data/unisim_comp.v:117225]
+INFO: [Synth 8-6157] synthesizing module 'OBUFDS' [/home/user/2025.2/Vivado/scripts/rt/data/unisim_comp.v:113534]
+	Parameter IOSTANDARD bound to: LVDS_25 - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'OBUFDS' (0#1) [/home/user/2025.2/Vivado/scripts/rt/data/unisim_comp.v:113534]
+INFO: [Synth 8-6155] done synthesizing module 'dac_lvds_output' (0#1) [/home/user/awg_project/fpga/projects/reference_hdl/rtl/dac_lvds_output.v:30]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 2318.148 ; gain = 576.156 ; free physical = 543 ; free virtual = 15837
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 2335.961 ; gain = 593.969 ; free physical = 543 ; free virtual = 15837
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 2335.961 ; gain = 593.969 ; free physical = 543 ; free virtual = 15837
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2341.898 ; gain = 0.000 ; free physical = 543 ; free virtual = 15837
+INFO: [Netlist 29-17] Analyzing 72 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc]
+WARNING: [Vivado 12-584] No ports matched 'spi_dac1_cs_n'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:209]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:209]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_sclk_a'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:210]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:210]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_mosi_a'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:211]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:211]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_miso_a'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:212]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:212]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_dac1_cs_n'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:213]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:213]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_sclk_a'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:214]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:214]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_mosi_a'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:215]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:215]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_miso_a'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:216]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:216]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_dac2_cs_n'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:218]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:218]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_sclk_b'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:219]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:219]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_mosi_b'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:220]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:220]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_miso_b'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:221]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:221]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_dac2_cs_n'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:222]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:222]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_sclk_b'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:223]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:223]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_mosi_b'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:224]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:224]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'spi_miso_b'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:225]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:225]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'clkin0_p'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:238]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:238]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'clkin0_n'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:239]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:239]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'clkin0_p'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:240]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:240]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'clkin0_n'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:241]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:241]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'clkin0_p'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:242]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:242]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'clkin0_n'. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:243]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc:243]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+Finished Parsing XDC File [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/user/awg_project/mappings/netlists/constraints/constraints_lvds25.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/dac_lvds_output_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/dac_lvds_output_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2449.699 ; gain = 0.000 ; free physical = 609 ; free virtual = 15796
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2449.734 ; gain = 0.000 ; free physical = 611 ; free virtual = 15799
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 2449.734 ; gain = 707.742 ; free physical = 1135 ; free virtual = 16353
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z010clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 2457.703 ; gain = 715.711 ; free physical = 1135 ; free virtual = 16353
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 2457.703 ; gain = 715.711 ; free physical = 1135 ; free virtual = 16353
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:29 ; elapsed = 00:00:30 . Memory (MB): peak = 2457.703 ; gain = 715.711 ; free physical = 1266 ; free virtual = 16488
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Registers : 
+	               16 Bit    Registers := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 80 (col length:40)
+BRAMs: 120 (col length: RAMB18 40 RAMB36 20)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 2457.703 ; gain = 715.711 ; free physical = 1269 ; free virtual = 16514
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 2482.703 ; gain = 740.711 ; free physical = 1171 ; free virtual = 16446
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 2482.703 ; gain = 740.711 ; free physical = 1171 ; free virtual = 16445
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 2492.719 ; gain = 750.727 ; free physical = 1163 ; free virtual = 16438
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2679.531 ; gain = 937.539 ; free physical = 1118 ; free virtual = 16425
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2679.531 ; gain = 937.539 ; free physical = 1118 ; free virtual = 16425
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2679.531 ; gain = 937.539 ; free physical = 1118 ; free virtual = 16425
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |ODDR   |    36|
+|3     |FDRE   |    32|
+|4     |IBUF   |    66|
+|5     |OBUF   |    32|
+|6     |OBUFDS |    36|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2679.531 ; gain = 937.539 ; free physical = 1118 ; free virtual = 16425
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:46 ; elapsed = 00:00:46 . Memory (MB): peak = 2679.531 ; gain = 823.766 ; free physical = 1118 ; free virtual = 16425
+Synthesis Optimization Complete : Time (s): cpu = 00:00:49 ; elapsed = 00:00:50 . Memory (MB): peak = 2679.539 ; gain = 937.539 ; free physical = 1118 ; free virtual = 16425
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2679.539 ; gain = 0.000 ; free physical = 1118 ; free virtual = 16425
+INFO: [Netlist 29-17] Analyzing 72 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2679.539 ; gain = 0.000 ; free physical = 1279 ; free virtual = 16579
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 1dca489d
+INFO: [Common 17-83] Releasing license: Synthesis
+23 Infos, 22 Warnings, 22 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:06 ; elapsed = 00:01:00 . Memory (MB): peak = 2679.566 ; gain = 1056.176 ; free physical = 1272 ; free virtual = 16582
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1906.009; main = 1682.568; forked = 243.396
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3674.602; main = 2679.535; forked = 995.082
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2703.543 ; gain = 0.000 ; free physical = 1262 ; free virtual = 16572
+INFO: [Common 17-1381] The checkpoint '/home/user/awg_project/fpga/projects/phase02_ooc/phase02_ooc.runs/synth_1/dac_lvds_output.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file dac_lvds_output_utilization_synth.rpt -pb dac_lvds_output_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Mar 17 12:06:04 2026...

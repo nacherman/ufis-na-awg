@@ -1,0 +1,18 @@
+# /lib/systemd/system-preset/90-ufis-disable.preset
+# UFIS-NA AWG: disable systemd services that are unused/broken on this headless lab board.
+#
+# systemd-resolved:  no DNS needed on isolated lab network
+# systemd-timesyncd: no NTP reachable, clock set by RTC and manual boot banner
+# systemd-logind:    rootfs has no dbus broker (CONFIG_dbus not set); logind would fail
+# tcf-agent:         Xilinx TCF debug agent, not used in production lab operation
+# ufis-net-init:     CONFLICTS with systemd-networkd — both try to manage end0, causing
+#                    ip-addr-flush race that leaves board with no IP. systemd-networkd
+#                    alone handles 192.168.2.50/24 via /etc/systemd/network/10-end0.network.
+#
+# Keep: systemd-networkd, sshd, ufis-bitstream-manager, awg-server.
+
+disable systemd-resolved.service
+disable systemd-timesyncd.service
+disable systemd-logind.service
+disable tcf-agent.service
+disable ufis-net-init.service

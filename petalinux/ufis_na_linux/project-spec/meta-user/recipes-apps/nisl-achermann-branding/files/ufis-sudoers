@@ -1,0 +1,5 @@
+# /etc/sudoers.d/ufis-nopasswd
+# Lab system: board is air-gapped — no sudo password required.
+# Allows AI agents and scripts to run devmem/ufis-reg without a TTY prompt.
+Defaults !requiretty
+petalinux ALL=(ALL) NOPASSWD: ALL

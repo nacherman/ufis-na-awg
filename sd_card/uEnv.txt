@@ -1,0 +1,3 @@
+# UFIS_NA AWG SD-card U-Boot environment.
+bootargs=console=ttyPS0,115200 earlycon root=/dev/ram0 rw
+uenvcmd=fatload mmc 0 0x08000000 ufis_na_awg.bit && fpga loadb 0 0x08000000 ${filesize} && fatload mmc 0 0x13010000 image.ub && bootm 0x13010000

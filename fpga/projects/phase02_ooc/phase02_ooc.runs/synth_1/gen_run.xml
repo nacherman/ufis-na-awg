@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="synth_1" LaunchPart="xc7z010clg400-1" LaunchTime="1773745483">
+  <File Type="VDS-TIMING-PB" Name="dac_lvds_output_timing_summary_synth.pb"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="dac_lvds_output_timing_summary_synth.rpt"/>
+  <File Type="RDS-RDS" Name="dac_lvds_output.vds"/>
+  <File Type="REPORTS-TCL" Name="dac_lvds_output_reports.tcl"/>
+  <File Type="PA-TCL" Name="dac_lvds_output.tcl"/>
+  <File Type="RDS-DCP" Name="dac_lvds_output.dcp"/>
+  <File Type="RDS-PROPCONSTRS" Name="dac_lvds_output_drc_synth.rpt"/>
+  <File Type="RDS-UTIL" Name="dac_lvds_output_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="dac_lvds_output_utilization_synth.pb"/>
+  <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
+    <Filter Type="Srcs"/>
+    <File Path="$PPRDIR/../reference_hdl/rtl/dac_lvds_output.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="DesignMode" Val="RTL"/>
+      <Option Name="TopModule" Val="dac_lvds_output"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
+    <Filter Type="Constrs"/>
+    <File Path="$PPRDIR/../../../mappings/netlists/constraints/constraints_lvds25.xdc">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="ConstrsType" Val="XDC"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
+    <Filter Type="Utils"/>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
+      <Desc>Vivado Synthesis Defaults</Desc>
+    </StratHandle>
+    <Step Id="synth_design">
+      <Option Id="FlattenHierarchy">1</Option>
+      <Option Id="KeepEquivalentRegisters">1</Option>
+    </Step>
+  </Strategy>
+</GenRun>

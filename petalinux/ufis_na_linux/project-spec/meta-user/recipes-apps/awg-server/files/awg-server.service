@@ -1,0 +1,24 @@
+[Unit]
+Description=UFIS-NA AWG Binary TCP Server (Phase 24)
+After=network.target ufis-bitstream-manager.service awg-amp-daemon.service
+Wants=network.target
+StartLimitIntervalSec=0
+# Emergency bail-out: drop a file named "ufis-disable" on the FAT partition to
+# keep this service from starting (for recovery when the bitstream is suspect).
+# Added 2026-04-24 after the v8 bitstream PCAP hang incident.
+ConditionPathExists=!/run/media/BOOT-mmcblk0p1/ufis-disable
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/awg-server
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=360
+TimeoutStopSec=30
+KillSignal=SIGTERM
+StandardOutput=journal
+StandardError=journal
+SyslogLevelPrefix=true
+
+[Install]
+WantedBy=multi-user.target

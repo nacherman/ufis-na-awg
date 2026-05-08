@@ -1,0 +1,22 @@
+[Unit]
+Description=UFIS-NA Bitstream Manager Service
+After=network.target
+StartLimitIntervalSec=0
+# Emergency bail-out: drop a file named "ufis-disable" on the FAT partition to
+# keep this service from starting (for recovery when the bitstream is suspect).
+# Added 2026-04-24 after the v8 bitstream PCAP hang incident.
+ConditionPathExists=!/run/media/BOOT-mmcblk0p1/ufis-disable
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /usr/bin/ufis_bitstream_server.py
+Restart=always
+RestartSec=5
+User=root
+StandardOutput=journal
+StandardError=journal
+SyslogLevelPrefix=true
+
+[Install]
+WantedBy=multi-user.target

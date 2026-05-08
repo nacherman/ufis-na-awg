@@ -1,0 +1,10 @@
+# UFIS_NA AWG Python dependencies
+# Author: Nils_Achermann
+# Phase 26: PC Client Library and CLI
+
+numpy>=1.22
+scipy>=1.8
+lz4>=4.0           # Enhancement I: LZ4 transfer compression (optional)
+pytest>=7.0        # test suite only
+opencv-python>=4.5
+matplotlib>=3.5

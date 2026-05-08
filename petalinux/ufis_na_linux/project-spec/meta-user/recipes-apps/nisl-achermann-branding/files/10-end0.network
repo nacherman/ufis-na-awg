@@ -1,0 +1,8 @@
+[Match]
+Name=end0
+
+[Network]
+DHCP=no
+Address=192.168.2.50/24
+LinkLocalAddressing=ipv6
+ManageForeignAddresses=no

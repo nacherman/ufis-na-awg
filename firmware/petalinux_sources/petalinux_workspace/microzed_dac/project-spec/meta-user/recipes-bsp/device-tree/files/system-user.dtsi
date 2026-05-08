@@ -1,0 +1,32 @@
+/* Include board auto-generated settings */
+/include/ "system-conf.dtsi"
+
+/ {
+};
+
+/* Enable PS SPI0 (EMIO) and expose two spidev devices for the DACs */
+&spi0 {
+	status = "okay";
+	num-cs = <2>;
+
+	spidev0: spidev@0 {
+		compatible = "spidev";
+		reg = <0>;
+		spi-max-frequency = <20000000>; /* 20 MHz default; adjust if needed */
+	};
+
+	spidev1: spidev@1 {
+		compatible = "spidev";
+		reg = <1>;
+		spi-max-frequency = <20000000>;
+	};
+};
+
+/* Bind the custom PL register block to generic-uio for userspace access.
+ * Note: If your generated DT uses a different label for the IP instance,
+ * adjust '&pl_top_0' to match. After the first petalinux-build, we can
+ * confirm the label under components/.../device-tree.
+ */
+&pl_top_0 {
+	compatible = "generic-uio";
+};
